@@ -1,5 +1,3 @@
-Welcome to the cookables wiki!
-
 # Cookables Proposal
 
 [Heroku Link] (Will be added later)
