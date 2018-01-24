@@ -8,6 +8,7 @@
  * `NavBar`
     * `SessionButtonsContainer` + `SessionButtons`
     * `SearchBarContainer`
+
 **All other components will be rendered inside `Main`**
 ## Session
  * `SessionFormContainer` + `SessionForm`
