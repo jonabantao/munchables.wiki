@@ -15,6 +15,7 @@ has_many :favorites
 has_many :favorite_recipes,
   through: :favorites,
   source: recipe
+has_many :comments
 ```
 
 ## Recipes
@@ -48,6 +49,11 @@ has_many :favorites
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 ```
+belongs_to :author,
+  class_name: :User,
+  foreign_key: :author_id,
+  primary_key: :id
+belongs_to :recipe
 ```
 
 ## Videos
@@ -57,7 +63,9 @@ has_many :favorites
 | recipe_id | integer | not null, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
-
+```
+belongs_to :recipe
+```
 ## Images
 | Column | Datatype | Details |
 | --- | --- | --- |
@@ -65,11 +73,14 @@ has_many :favorites
 | recipe_id | integer | not null, indexed |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
+```
+belongs_to :recipe
+```
 # Bonus Tables (if time permits)
 ## Categories
 | Column | Datatype | Details |
 | --- | --- | --- |
-| name | string | not null |
+| name | string | not null, indexed |
 ```
 has_many :recipes
 ```
