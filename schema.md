@@ -1,1 +1,86 @@
 # Database Schema
+## Users
+| Column | Datatype | Details |
+| --- | --- | --- |
+| username | integer | not null, primary key |
+| email | string | not null |
+| password_digest | string | not null |
+| session_token | string | not null, unique, indexed |
+| profile_img_url | string | |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+```
+has_many :recipes
+has_many :favorites
+has_many :favorite_recipes,
+  through: :favorites,
+  source: recipe
+```
+
+## Recipes
+| Column | Datatype | Details |
+| --- | --- | --- |
+| title | string | not null, indexed |
+| body | string | not null |
+| author_id | integer | not null, indexed |
+| category_id | integer | (BONUS) not null, indexed |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+Title is indexed to support searching by keyword.
+```
+belongs_to :author,
+  class_name: :User,
+  foreign_key: :author_id,
+  primary_key: :id
+belongs_to :category
+has_many :videos
+has_many :images
+has_many :comments
+has_many :favorites
+```
+## Comments
+| Column | Datatype | Details |
+| --- | --- | --- |
+| body | string | not null |
+| author_id | integer | not null, indexed |
+| recipe_id | integer | not null, indexed |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+```
+```
+
+## Videos
+| Column | Datatype | Details |
+| --- | --- | --- |
+| video_url | string | not null |
+| recipe_id | integer | not null, indexed |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+
+## Images
+| Column | Datatype | Details |
+| --- | --- | --- |
+| img_url | string | not null |
+| recipe_id | integer | not null, indexed |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+# Bonus Tables (if time permits)
+## Categories
+| Column | Datatype | Details |
+| --- | --- | --- |
+| name | string | not null |
+```
+has_many :recipes
+```
+## Favorites (Join Table)
+| Column | Datatype | Details |
+| --- | --- | --- |
+| user_id | integer | unique pair, not null |
+| recipe_id | integer | unique pair, not null |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+```
+belongs_to :user
+belongs_to :recipe
+```
