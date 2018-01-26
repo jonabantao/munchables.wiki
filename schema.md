@@ -35,10 +35,10 @@ belongs_to :author,
   foreign_key: :author_id,
   primary_key: :id
 belongs_to :category
-has_many :videos
-has_many :images
-has_many :comments
-has_many :favorites
+has_many :videos, dependent: :destroy
+has_many :images, dependent: :destroy
+has_many :comments, dependent: :destroy
+has_many :favorites, dependent: :destroy
 ```
 ## Comments
 | Column | Datatype | Details |
