@@ -1,4 +1,4 @@
-# Cookables Proposal
+# Munchables Proposal
 
 [Heroku Link] (Will be added later)
 
