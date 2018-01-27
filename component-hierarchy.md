@@ -8,19 +8,29 @@
  * `NavBar`
     * `SessionButtonsContainer` + `SessionButtons`
     * `SearchBarContainer`
+    * `Link To root button`
+## Footer
+  * Mostly static. Links to own profile.
 
 **All other components will be rendered inside `Main`**
 ## Session
  * `SessionFormContainer` + `SessionForm`
 ## Main Page
-* `RecipesContainer`
-   * `Recipes`
-        * `RecipePhotos` + `RecipeVideos`
-## Profile
-* `UserRecipesContainer`
-    * `Recipes`
+* `HeroImageComponent`
+  * (BONUS) `HeroImageLinkList` (auto-scrolling)
+* `RecipesIndexContainer` +  `RecipesIndexList`
+  * `RecipeItem`
+    * `RecipePhotos` + `RecipeVideos`
+## Recipe Page
+* `RecipeDetailContainer` + `RecipeDetail`
+  * `RecipeMediaList`
+    * `RecipeImageItem` + `RecipeVideoItem`
+  * `RecipeBody`
+  * `CommentListContainer`
+    * `NewCommentButton`
+      * `NewCommentForm`
 ## Create Recipe
-* `AddRecipeContainer`
+* `NewRecipeContainer` + `NewRecipeForm`
    * `ImageUpload`
-   * `Steps`
+   * (BONUS: Split body into 'steps') `Steps`
 
