@@ -1,6 +1,6 @@
 # MVP List
 
-Cookables is an Instructables clone that allows users to share recipes, in addition to attaching photos and how-to videos.
+Cookables is a website that allows users to share recipes, in addition to attaching photos and how-to videos.
 
 ### 1. New account creation, login and guest/demo login
 
