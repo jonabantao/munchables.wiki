@@ -2,7 +2,7 @@
 ## Function Component Hierarchy
  * `App`
     * `NavBar`
-    * `Main`
+    * `Main` (Using Switch from React Router)
     * `Footer`
 ## NavBar
  * `NavBar`
@@ -12,7 +12,7 @@
 ## Footer
   * Mostly static. Links to own profile.
 
-**All other components will be rendered inside `Main`**
+**All other components will be rendered inside `Main` using `Switch` and `Routes`**
 ## Session
  * `SessionFormContainer` + `SessionForm`
 ## Main Page
