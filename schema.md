@@ -1,4 +1,5 @@
 # Database Schema
+Note: All tables contain an 'id' column as their primary key.
 ## Users
 | Column | Datatype | Details |
 | --- | --- | --- |
