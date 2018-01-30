@@ -26,6 +26,8 @@ has_many :comments
 | body | string | not null |
 | author_id | integer | not null, indexed |
 | category_id | integer | (BONUS) not null, indexed |
+| img_url | string | |
+| video_url| string| |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
@@ -35,11 +37,14 @@ belongs_to :author,
   class_name: :User,
   foreign_key: :author_id,
   primary_key: :id
-belongs_to :category
-has_many :videos, dependent: :destroy
-has_many :images, dependent: :destroy
+
 has_many :comments, dependent: :destroy
 has_many :favorites, dependent: :destroy
+
+(bonus) 
+has_many :categories
+has_many :videos, dependent: :destroy
+has_many :images, dependent: :destroy
 ```
 ## Comments
 | Column | Datatype | Details |
@@ -57,6 +62,8 @@ belongs_to :author,
 belongs_to :recipe
 ```
 
+# Bonus Tables (if time permits)
+Note: Videos and images will be split out to their own tables as a bonus.
 ## Videos
 | Column | Datatype | Details |
 | --- | --- | --- |
@@ -77,21 +84,30 @@ belongs_to :recipe
 ```
 belongs_to :recipe
 ```
-# Bonus Tables (if time permits)
+## categories_recipes (joins table)
+| Column | Datatype | Details |
+| --- | --- | --- |
+| category_id | integer | not null |
+| recipe_id | integer | not null |
+```
+belongs_to :category
+belongs_to :recipe
+```
 ## Categories
 | Column | Datatype | Details |
 | --- | --- | --- |
 | name | string | not null, indexed |
 ```
-has_many :recipes
+has_many :categories_recipes
+has_many :recipes,
+  through: :categories_recipes,
+  source: :recipe
 ```
 ## Favorites (Join Table)
 | Column | Datatype | Details |
 | --- | --- | --- |
 | user_id | integer | unique pair, not null |
 | recipe_id | integer | unique pair, not null |
-| created_at | datetime | not null |
-| updated_at | datetime | not null |
 ```
 belongs_to :user
 belongs_to :recipe
