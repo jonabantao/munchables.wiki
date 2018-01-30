@@ -9,6 +9,7 @@
     * `SessionButtonsContainer` + `SessionButtons`
     * `SearchBarContainer`
     * `Link To root button`
+    * `Link To recipe/new` - Will be Route protected to disallow users not logged in.
 ## Footer
   * Mostly static. Links to own profile.
 
