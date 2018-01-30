@@ -1,6 +1,6 @@
 # Munchables Proposal
 
-[Heroku Link] (Will be added later)
++ [Heroku Link](http://http://munch-ables.herokuapp.com/)
 
 + [MVP List](mvp-list)
 + [Database Schema](schema)
