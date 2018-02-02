@@ -7,7 +7,7 @@ Note: All tables contain an 'id' column as their primary key.
 | email | string | not null |
 | password_digest | string | not null |
 | session_token | string | not null, unique, indexed |
-| profile_img_url | string | |
+| profile_img | attachment | |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 ```
