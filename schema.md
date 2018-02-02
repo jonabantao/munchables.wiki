@@ -25,8 +25,8 @@ has_many :comments
 | title | string | not null, indexed |
 | body | string | not null |
 | author_id | integer | not null, indexed |
+| recipe_video_url | string | |
 | recipe_img | attachment | not null |
-| recipe_video | attachment | |
 | created_at | datetime | not null |
 | updated_at | datetime | not null |
 
