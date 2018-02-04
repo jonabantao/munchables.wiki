@@ -38,12 +38,26 @@ belongs_to :author,
   primary_key: :id
 
 has_many :comments, dependent: :destroy
-has_many :favorites, dependent: :destroy
+has_many :steps, dependent: :destroy
 
 (bonus) 
 has_many :categories
 has_many :videos, dependent: :destroy
 has_many :images, dependent: :destroy
+has_many :favorites, dependent: :destroy
+```
+
+## Steps
+| Column | Datatype | Details |
+| --- | --- | --- |
+| title | string | not null |
+| body | string | not null |
+| order | integer | not null, indexed |
+| recipe_id | integer | not null, indexed |
+| created_at | datetime | not null |
+| updated_at | datetime | not null |
+```
+belongs_to :recipe
 ```
 ## Comments
 | Column | Datatype | Details |
