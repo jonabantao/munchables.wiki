@@ -50,8 +50,8 @@ has_many :favorites, dependent: :destroy
 ## Steps
 | Column | Datatype | Details |
 | --- | --- | --- |
-| title | string | not null |
-| body | string | not null |
+| title | string |  |
+| body | string |  |
 | order | integer | not null, indexed |
 | recipe_id | integer | not null, indexed |
 | created_at | datetime | not null |
